@@ -1,0 +1,27 @@
+{
+  "overview": "Vasundhara Properties — a cinematic, immersive real estate website with smooth animations, parallax hero, interactive property cards, custom cursor, and high-conversion CTA design. Built with React, TypeScript, and Tailwind CSS with Framer Motion for premium feel.",
+  "features": [
+    "Cinematic parallax hero with Ken Burns zoom and mouse-tracking",
+    "Animated property cards with hover zoom, gradient overlay, and price count-up",
+    "Scroll progress indicator bar at page top",
+    "Interactive trust/approach cards with hover lift and gold glow",
+    "Animated CTA with gold gradient background and WhatsApp pulse",
+    "Sticky mobile bottom bar with Call and WhatsApp buttons",
+    "Custom cursor with dot and ring on desktop",
+    "Smooth scroll with staggered section animations",
+    "Skeleton loaders and shimmer effects",
+    "Mobile-first swipeable property cards"
+  ],
+  "category": "real-estate",
+  "tags": [
+    "real-estate",
+    "animation",
+    "framer-motion",
+    "parallax",
+    "premium",
+    "cinematic",
+    "conversion",
+    "mobile-first"
+  ],
+  "last_updated": "2026-04-22T09:16:57.323Z"
+}

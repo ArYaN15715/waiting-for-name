@@ -1,0 +1,297 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Montserrat";
+    --font-body: "Inter";
+    --font-mono: monospace;
+    --radius: 0.375rem;
+
+    /* Warm white background — #F8F6F1 approximation in OKLCH */
+    --background: 0.972 0.008 75;
+    /* Deep charcoal foreground — #1C1C1C */
+    --foreground: 0.14 0.005 0;
+    /* Pure white for card surfaces */
+    --card: 1.0 0.0 0;
+    --card-foreground: 0.14 0.005 0;
+    --popover: 1.0 0.0 0;
+    --popover-foreground: 0.14 0.005 0;
+
+    /* Gold primary — #C9A227 in OKLCH */
+    --primary: 0.72 0.14 78;
+    --primary-foreground: 0.99 0.002 0;
+
+    /* Section background alt — #F1EFEA */
+    --secondary: 0.94 0.008 75;
+    --secondary-foreground: 0.2 0.005 0;
+
+    /* Muted taupe — #D6CEC2 */
+    --muted: 0.86 0.012 75;
+    --muted-foreground: 0.48 0.008 50;
+
+    /* Gold accent same as primary */
+    --accent: 0.72 0.14 78;
+    --accent-foreground: 0.99 0.002 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    /* Warm beige border — #EAE4D8 */
+    --border: 0.91 0.012 75;
+    --input: 0.91 0.012 75;
+    --ring: 0.72 0.14 78;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.98 0.0 0;
+    --sidebar-foreground: 0.14 0.005 0;
+    --sidebar-primary: 0.72 0.14 78;
+    --sidebar-primary-foreground: 0.99 0.002 0;
+    --sidebar-accent: 0.94 0.008 75;
+    --sidebar-accent-foreground: 0.2 0.005 0;
+    --sidebar-border: 0.91 0.012 75;
+    --sidebar-ring: 0.72 0.14 78;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 700;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* 2px gold underline — brand cohesion without overload */
+  .gold-underline {
+    border-bottom: 2px solid oklch(var(--primary));
+    padding-bottom: 0.25rem;
+  }
+
+  /* Left gold border accent for highlights */
+  .gold-left-border {
+    border-left: 3px solid oklch(var(--primary));
+    padding-left: 1rem;
+  }
+
+  /* Alternating section background — warm cream */
+  .section-bg-alt {
+    background-color: oklch(0.94 0.008 75);
+  }
+
+  /* Subtle gold text gradient */
+  .gold-text {
+    background: linear-gradient(135deg, #c9a227, #e5c76b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gold gradient for buttons/badges */
+  .gold-gradient {
+    background: linear-gradient(135deg, #c9a227, #e5c76b);
+  }
+
+  /* Soft card shadow — structure, not depth theatre */
+  .card-shadow {
+    box-shadow: 0 1px 3px rgba(28, 28, 28, 0.08), 0 1px 2px
+      rgba(28, 28, 28, 0.04);
+  }
+
+  /* Card hover border — gold accent on hover */
+  .card-hover {
+    border: 1px solid oklch(var(--border));
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    border-color: oklch(var(--primary) / 0.5);
+    box-shadow: 0 4px 12px rgba(201, 162, 39, 0.12);
+  }
+
+  /* Font utilities */
+  .font-display {
+    font-family: "Montserrat", sans-serif;
+  }
+
+  .font-body {
+    font-family: "Inter", sans-serif;
+  }
+
+  /* Cinematic animations — GPU-optimized */
+
+  /* Hero parallax and entrance animations */
+  .hero-fade-in {
+    animation: heroFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .hero-slide-up {
+    animation: heroSlideUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* Property card hover zoom */
+  .card-zoom-hover {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s
+      ease;
+  }
+
+  .card-zoom-hover:hover {
+    transform: scale(1.05) translateY(-4px);
+  }
+
+  /* Trust/Approach card hover lift + glow */
+  .card-lift-glow:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(201, 162, 39, 0.18);
+  }
+
+  /* Price count-up animation placeholder */
+  .price-counter {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Scroll progress bar utilities */
+  .scroll-progress {
+    background: linear-gradient(90deg, #c9a227, #e5c76b);
+    height: 3px;
+  }
+
+  /* Icon animation utilities */
+  .icon-scale-hover:hover {
+    transform: scale(1.1);
+  }
+
+  .icon-draw-hover {
+    transition: stroke-dashoffset 0.6s ease;
+  }
+
+  /* Mobile sticky bar utilities */
+  .sticky-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  /* Smooth scroll behavior already set in html */
+
+  /* Custom cursor — hide native on desktop fine pointer */
+  @media (pointer: fine) {
+    body,
+    body * {
+      cursor: none !important;
+    }
+  }
+
+  /* Shimmer skeleton loader */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.91 0.012 75) 25%,
+      oklch(0.94 0.008 75) 50%,
+      oklch(0.91 0.012 75) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+
+  /* Section entry animation utilities — used with Intersection Observer */
+  .section-enter {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s
+      cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .section-enter.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered children helper — set via style delay */
+  .stagger-child {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s
+      cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .stagger-child.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* WhatsApp pulse glow */
+  .whatsapp-pulse {
+    animation: pulse-gold 2.4s ease-in-out infinite;
+  }
+
+  /* Animated gradient background */
+  .gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease infinite;
+  }
+
+  /* Header backdrop blur for scrolled state */
+  .header-scrolled {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shimmer,
+    .section-enter,
+    .stagger-child,
+    .whatsapp-pulse,
+    .gradient-shift,
+    .hero-fade-in,
+    .hero-slide-up,
+    .card-zoom-hover,
+    .card-lift-glow {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
